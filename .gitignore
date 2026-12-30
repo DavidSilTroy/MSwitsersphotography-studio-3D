@@ -1,0 +1,6 @@
+# Ignore everything except what root index.html needs to run on GitHub Pages
+*
+!.gitignore
+!index.html
+!assets/
+!assets/**
