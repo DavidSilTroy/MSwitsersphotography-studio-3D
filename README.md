@@ -13,6 +13,11 @@ Once the studio itself looked right, bringing it to life turned into its own cre
 - **Free View as Maura's Camera:** Walking inside the studio wasn't just a fly-around—it became standing in Maura's shoes with real 24–70 mm lenses, landscape/portrait framing, and a working shutter.
 - **The Hidden Mini-Game (`src/game/`):** Seeing the avatars, animations, and first-person camera working together naturally sparked the idea of a hidden **"being Maura"** mini-game. Between exploring the studio, players can manage bookings across months, frame and score photos, clean up paw prints, and unlock new studio gear.
 
+## Repositories (3-Repo Setup)
+1. **Private source repo (`builds-Studio-MSwitsersphotography-3D`):** Single source of truth where David and Maura collaborate on the code (`main` branch).
+2. **David's public showcase (`MSwitsersphotography-studio-3D`):** GitHub Pages deploy target (`deploy` and `main`) published with `pnpm publish:public`, showing the full showcase with owner tools & the hidden mini-game.
+3. **Maura's public website repo (under Maura's account):** GitHub Pages deploy target for `pnpm build:maura` (`maura-site/`), containing only the clean visitor view embedded on her Showit site.
+
 ## Two Editions
 Both editions are built from the same codebase via `src/edition.ts`:
 - **Maura's Website (`pnpm build:maura` → `maura-site/`):** Clean visitor-only experience—look around the studio, switch approved scenes, walk through in Free View, and toggle "Photo demo" (Maura with visitors). The editor, Dogs mode, and mini-game are completely excluded from the compiled bundle.
@@ -60,4 +65,5 @@ Directed, reviewed, and tested by David & Maura across roughly **26,000 lines of
 - `pnpm install` — Install dependencies.
 - `pnpm build` — Type-check (`tsc -b`) and rebuild `assets/` for `index.html`.
 - `pnpm build:maura` — Build the visitor-only edition into `maura-site/` (`MAURA_SITE_URL=https://…` enables link preview tags).
+- `pnpm publish:public` — Build and publish only `index.html`, `README.md`, and `assets/` to the public showcase repo (`MSwitsersphotography-studio-3D`, both `deploy` and `main`). Supports `--dry-run` and `--no-build`.
 - `pnpm use-studio <file>` — Publish an exported studio `.json` layout into `src/published/studio.json`.
